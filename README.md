@@ -1,17 +1,19 @@
-# Rainy (`v0.1-beta`)
+<p align="center">
+  <img src="assets/rainy-logo.png" alt="Logo Rainy" width="128" />
+</p>
 
-Rainy adalah asisten desktop ringan untuk Windows 10 dan Windows 11 dengan maskot awan interaktif, panel cepat (`Alt + Space`), pantauan hardware real-time, pemutar musik + lirik melayang, suara fokus offline, manajemen tugas, saham dan berita teknologi Indonesia, serta integrasi Gemini AI.
+<h1 align="center">Rainy (`v0.1-beta`)</h1>
 
-Aplikasi ini dibangun dengan Python (FastAPI, pywebview/WebView2, SQLite WAL) dan Vue 3 + Tailwind CSS v4. Seluruh backend berjalan lokal di `127.0.0.1:8765` dengan pemakaian memori sekitar 60-76 MB RAM, dan paket rilis Windows sudah mandiri tanpa perlu menginstal Python atau Node.js.
+Rainy adalah asisten desktop ringan untuk Windows 10 dan Windows 11 dengan maskot awan interaktif, panel cepat (`Alt + Space`), pantauan hardware real-time, pemutar musik + lirik melayang, suara fokus offline, manajemen tugas, watchlist saham/IDX/crypto, berita RSS, serta asisten AI multi-provider (Gemini, Ollama lokal, dan OpenAI-compatible).
+
+Aplikasi ini dibangun dengan Python (FastAPI, pywebview/WebView2, SQLite WAL) dan Vue 3 + Tailwind CSS v4. Seluruh backend berjalan lokal di `127.0.0.1:8765`, dan paket rilis Windows sudah mandiri tanpa perlu menginstal Python atau Node.js.
+
+<p align="center"><strong>Tech stack:</strong> Python · FastAPI · pywebview · SQLite · Vue 3 · Tailwind CSS v4</p>
 
 > [!NOTE]
-> **Catatan pengembang:** Rainy dibuat lewat proses *vibecoding* sebagai proyek sampingan kecil. Mohon maaf jika masih banyak kekurangan, bug kecil, atau perilaku yang kurang pas di beberapa perangkat Windows. Masukan, laporan bug, dan saran perbaikan sangat terbuka lewat halaman Issues.
+> **Catatan pengembang:** Rainy adalah proyek independen tahap `v0.1-beta` yang masih terus dikembangkan. Jika menemukan bug atau ingin mengusulkan fitur baru, silakan buat laporan langsung lewat [GitHub Issues](https://github.com/razannaufal/rainy/issues).
 
-[Preview](#preview-antarmuka) · [Peringatan Unduhan & SmartScreen](#peringatan-unduhan-dan-deteksi-antivirus) · [Cara Pasang](#cara-unduh-dan-menjalankan) · [Fitur Lengkap](#fitur-lengkap) · [Gemini API Key](#mengisi-gemini-api-key-opsional) · [Shortcut & Perintah](#shortcut-keyboard-dan-perintah-cepat) · [Privasi & Jaringan](#privasi-keamanan-dan-transparansi-jaringan) · [Build dari Source](#menjalankan-dan-build-dari-source-code) · [FAQ](#pertanyaan-yang-sering-diajukan)
-
-![Pratinjau utama Rainy yang menampilkan panel Chat AI, dashboard Home, Music dengan lirik tersinkron, Floating Mini-Lyrics Pill, dan maskot awan interaktif](assets/preview/hero-showcase.png)
-
-*Catatan pratinjau: seluruh gambar pada dokumen ini diambil langsung dari build antarmuka Vue 3 asli Rainy menggunakan data contoh (demo) agar tidak menampilkan data perangkat maupun riwayat pribadi.*
+[Peringatan Unduhan & SmartScreen](#peringatan-unduhan-dan-deteksi-antivirus) · [Cara Pasang](#cara-unduh-dan-menjalankan) · [Fitur Lengkap](#fitur-lengkap) · [Kustomisasi & Pengaturan](#kustomisasi-dan-pengaturan) · [Setup AI Provider](#setup-ai-provider-opsional) · [Shortcut & Perintah](#shortcut-keyboard-dan-perintah-cepat) · [Privasi & Jaringan](#privasi-keamanan-dan-transparansi-jaringan) · [Build dari Source](#menjalankan-dan-build-dari-source-code) · [Lapor Bug & Request Fitur](#melaporkan-bug-dan-request-update-fitur)
 
 ---
 
@@ -52,8 +54,8 @@ Kamu tidak perlu percaya begitu saja pada binary siap pakai. Kamu bisa memeriksa
 
 | File | Ukuran | SHA-256 |
 | :--- | :--- | :--- |
-| [`release/Rainy-v0.1-beta-win64.zip`](release/Rainy-v0.1-beta-win64.zip) | 35,45 MB | `4153BC1F0F236C56CF363DB532FDBB94D73867F39B342BD6135E8708FBADA330` |
-| [`release/Rainy/Rainy.exe`](release/Rainy/Rainy.exe) | 12,29 MB | `A4F1277D49E28DAD2A9C9688DBEE943C52C98AC167FCB69682E9B5273464631F` |
+| [`release/Rainy-v0.1-beta-win64.zip`](release/Rainy-v0.1-beta-win64.zip) | 35,49 MB | `7757CF67A29A43BC66D244D3A07C505DAEBE8C5FB0107EC2285AB5113E7C217B` |
+| [`release/Rainy/Rainy.exe`](release/Rainy/Rainy.exe) | 12,32 MB | `CE9887333F30A188651951E9B71A477B432D40D8077724AF351B47AA32BBFFE7` |
 
 Jalankan perintah berikut di PowerShell untuk mengecek hash lokal file yang kamu unduh:
 
@@ -67,90 +69,6 @@ Get-FileHash .\Rainy\Rainy.exe -Algorithm SHA256
 
 ---
 
-## Preview Antarmuka
-
-### 7 State Maskot Awan Real-Time
-
-Maskot awan Rainy (jendela transparan DWM 130×130 px) mengubah warna dan efek visualnya secara otomatis berdasarkan kondisi sistem, cuaca lokal, waktu sholat, dan aktivitas AI.
-
-![Tujuh state visual maskot Rainy: Normal, Hujan, Panas atau Padat, Baterai Rendah, Mengisi Daya, Waktu Sholat, dan Memproses AI](assets/preview/mascot-states.png)
-
-Urutan prioritas evaluasi state di [`backend/state_engine.py`](backend/state_engine.py):
-
-| Prioritas | State | Pemicu Otomatis |
-| :--- | :--- | :--- |
-| 1 | `thinking` | Agen Gemini AI sedang memproses jawaban atau memanggil tool lokal |
-| 2 | `hot` | Suhu GPU >= 80°C, suhu CPU >= 85°C, atau pemakaian RAM >= 92% |
-| 3 | `low-battery` | Baterai terdeteksi <= 20% dan charger tidak tersambung |
-| 4 | `prayer` | 0 sampai 10 menit menjelang waktu sholat berikutnya |
-| 5 | `charging` | Charger tersambung dan kapasitas baterai < 98% |
-| 6 | `rain` | Kode cuaca Open-Meteo menunjukkan gerimis, hujan, atau badai petir |
-| 7 | `normal` | Kondisi bawaan saat sistem berjalan stabil |
-
-### Tampilan Setiap Tab dan Fitur
-
-<table>
-  <tr>
-    <td align="center" valign="top" width="50%">
-      <img src="assets/preview/tab-home.png" alt="Tab Home Rainy menampilkan cuaca Jakarta, jadwal sholat Kemenag RI, Ringkasan Hari Ini, dan telemetri hardware 2x3" width="380" />
-      <br />
-      <strong>Home: Cuaca, Sholat &amp; Telemetri 2×3</strong>
-      <br />
-      <sub>Cuaca Open-Meteo, jadwal sholat Kemenag RI, Ringkasan Hari Ini (0 token), CPU/RAM/GPU/Baterai/SSD/Jaringan, serta Cloudflare Speedtest.</sub>
-    </td>
-    <td align="center" valign="top" width="50%">
-      <img src="assets/preview/tab-chat.png" alt="Tab Chat Rainy menampilkan percakapan streaming Gemini AI dengan badge pemanggilan tool lokal" width="380" />
-      <br />
-      <strong>Chat AI &amp; Rainy Vision</strong>
-      <br />
-      <sub>Streaming Gemini dengan 21 tool lokal, fallback model otomatis, pelacakan token, dan tangkap layar langsung dari RAM (<code>Alt + Shift + S</code>).</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="50%">
-      <img src="assets/preview/tab-music.png" alt="Tab Music Rainy menampilkan pemutar Windows SMTC Spotify dan lirik tersinkron karaoke" width="380" />
-      <br />
-      <strong>Music SMTC &amp; Lirik Tersinkron</strong>
-      <br />
-      <sub>Kontrol media Windows (Spotify, YouTube Music, Edge, VLC), pustaka audio lokal, lirik karaoke LRCLIB, dan tombol Lirik Melayang.</sub>
-    </td>
-    <td align="center" valign="top" width="50%">
-      <img src="assets/preview/tab-soundscape.png" alt="Panel Suara Fokus Rainy dengan 4 preset, sleep timer, dan mixer 5 lapisan audio offline" width="380" />
-      <br />
-      <strong>Suara Fokus Offline (0 MB Audio)</strong>
-      <br />
-      <sub>Mixer 5 lapisan prosedural Web Audio API (Hujan Ringan, Hujan Deras &amp; Guntur, Brown Noise, Perapian, Kafe), 4 preset, Sleep Timer, dan sinkron Pomodoro.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="50%">
-      <img src="assets/preview/tab-tasks.png" alt="Tab Tasks Rainy menampilkan timer Pomodoro 25 menit dan daftar tugas SQLite lokal dengan prioritas" width="380" />
-      <br />
-      <strong>Tasks: Pomodoro, Clipboard &amp; Catatan</strong>
-      <br />
-      <sub>Timer fokus Pomodoro persisten, daftar tugas SQLite dengan prioritas, Smart Clipboard anti-password, dan Catatan Kilat yang bisa diubah jadi To-Do.</sub>
-    </td>
-    <td align="center" valign="top" width="50%">
-      <img src="assets/preview/tab-news.png" alt="Tab News Rainy menampilkan daftar saham teknologi global dengan sparkline dan berita tech Indonesia" width="380" />
-      <br />
-      <strong>News: Saham Tech &amp; Berita Indonesia</strong>
-      <br />
-      <sub>Watchlist 8 saham tech global (Yahoo Finance) dengan grafik intraday sparkline serta feed RSS teknologi berbahasa Indonesia dari 4 portal media.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" colspan="2">
-      <img src="assets/preview/command-palette.png" alt="Command Palette Ctrl+K Rainy menampilkan konversi mata uang 150 USD ke IDR, aksi cepat slash, dan daftar aplikasi Windows" width="380" />
-      <br />
-      <strong>Command Palette (<code>Ctrl + K</code>)</strong>
-      <br />
-      <sub>Kalkulator matematika aman, konverter kurs/satuan/zona waktu, 13 aksi cepat <code>/command</code>, pencarian riwayat clipboard, dan peluncur aplikasi Start Menu.</sub>
-    </td>
-  </tr>
-</table>
-
----
-
 ## Cara Unduh dan Menjalankan
 
 ### Persyaratan Sistem
@@ -161,8 +79,8 @@ Urutan prioritas evaluasi state di [`backend/state_engine.py`](backend/state_eng
 
 ### Instalasi Cepat (Windows `.exe`)
 
-1. Unduh file paket rilis [`release/Rainy-v0.1-beta-win64.zip`](release/Rainy-v0.1-beta-win64.zip) (35,45 MB) atau ambil dari halaman **GitHub Releases**.
-   - Jika kamu meng-clone repositori ini secara penuh, folder siap pakai juga tersedia langsung di `release/Rainy/` (~69,3 MB setelah diekstrak).
+1. Unduh file paket rilis [`release/Rainy-v0.1-beta-win64.zip`](release/Rainy-v0.1-beta-win64.zip) (35,49 MB) atau ambil dari halaman **GitHub Releases**.
+   - Jika kamu meng-clone repositori ini secara penuh, folder siap pakai juga tersedia langsung di `release/Rainy/`.
 2. Ekstrak seluruh isi arsip ke folder yang memiliki izin tulis normal, misalnya `C:\Apps\Rainy` atau di dalam `Documents`.
 3. Pastikan folder `_internal` tetap berada di dalam folder yang sama dengan `Rainy.exe` (jangan memindahkan `Rainy.exe` sendirian keluar dari folder tersebut).
 4. Klik dua kali **`Rainy.exe`**. Jika Windows Defender SmartScreen muncul, ikuti panduan pada bagian [Peringatan Unduhan dan Deteksi Antivirus](#peringatan-unduhan-dan-deteksi-antivirus).
@@ -178,13 +96,29 @@ Panduan ringkas khusus penguji beta juga tersedia di [`README_BETA.md`](README_B
 
 ## Fitur Lengkap
 
-### 1. Home (Dashboard Real-Time 0 Token)
+### 1. Maskot Awan Interaktif (7 State Real-Time)
 
-Seluruh panel Home berjalan tanpa memakai kuota token AI dan dirancang agar ringan saat idle:
+Maskot awan Rainy (jendela transparan DWM 130×130 px) mengubah warna dan efek visualnya secara otomatis berdasarkan kondisi sistem, cuaca lokal, waktu sholat, dan aktivitas AI. Ambang batas suhu CPU, GPU, RAM, dan baterai bisa dikustomisasi di **Pengaturan -> Konten**.
+
+Urutan prioritas evaluasi state di [`backend/state_engine.py`](backend/state_engine.py):
+
+| Prioritas | State | Pemicu Otomatis (Default) |
+| :--- | :--- | :--- |
+| 1 | `thinking` | Asisten AI sedang memproses jawaban atau memanggil tool lokal |
+| 2 | `hot` | Suhu GPU >= 80°C, suhu CPU >= 85°C, atau pemakaian RAM >= 92% |
+| 3 | `low-battery` | Baterai terdeteksi <= 20% dan charger tidak tersambung |
+| 4 | `prayer` | 0 sampai 10 menit menjelang waktu sholat berikutnya |
+| 5 | `charging` | Charger tersambung dan kapasitas baterai < 98% |
+| 6 | `rain` | Kode cuaca Open-Meteo menunjukkan gerimis, hujan, atau badai petir |
+| 7 | `normal` | Kondisi bawaan saat sistem berjalan stabil |
+
+### 2. Home (Dashboard Real-Time 0 Token)
+
+Seluruh panel Home berjalan tanpa memakai kuota token AI dan dirancang agar ringan saat idle (setiap widget bisa ditampilkan atau disembunyikan lewat **Pengaturan -> Tampilan**):
 
 - **Cuaca lokal (Open-Meteo):** suhu saat ini, rentang min/maks harian, kelembapan, peluang hujan, kondisi cuaca berbahasa Indonesia, cache SQLite 15 menit, serta koordinat cadangan bawaan untuk 25 kota di Indonesia bila pencarian geocoding sedang lambat.
 - **Jadwal sholat 5 waktu (Kemenag RI):** mengambil data dari Aladhan API (`method=20`) lengkap dengan tanggal Hijriah, hitung mundur ke sholat berikutnya, dan tampilan 5 waktu (Subuh, Dzuhur, Ashar, Maghrib, Isya) yang dapat dibuka dengan satu klik.
-- **Ringkasan Hari Ini (0 Token):** menggabungkan sapaan waktu, rekomendasi payung, sholat terdekat, 3 tugas prioritas aktif, dan 3 sorotan berita tech secara lokal. Bila Gemini API Key terpasang, tersedia tombol **Ringkas AI** untuk meminta rangkuman naratif singkat di tab Chat.
+- **Ringkasan Hari Ini (0 Token):** menggabungkan sapaan waktu, rekomendasi payung, sholat terdekat, 3 tugas prioritas aktif, dan 3 sorotan berita tech secara lokal. Bila provider AI sudah aktif, tersedia tombol **Ringkas AI** untuk meminta rangkuman naratif singkat di tab Chat.
 - **Telemetri hardware 2×3:**
   - **CPU:** persentase pemakaian, jumlah core/thread, frekuensi, dan pembacaan suhu WMI bila diizinkan OS.
   - **RAM:** pemakaian GB, kapasitas total, dan persentase.
@@ -194,50 +128,74 @@ Seluruh panel Home berjalan tanpa memakai kuota token AI dan dirancang agar ring
   - **Jaringan & Cloudflare Speedtest:** tipe koneksi (Wi-Fi beserta SSID, Ethernet beserta link speed, VPN, LAN lokal, atau offline), IP lokal (IPv4/IPv6), trafik download/upload real-time, serta tes kecepatan on-demand via Cloudflare (ping, jitter, download 10 MB, upload 2 MB) lengkap dengan tombol **Batal**.
 - **Pemantau proses tertinggi:** tombol **Proses** menampilkan 3 proses pemakan CPU dan 3 proses pemakan RAM tertinggi secara on-demand.
 
-### 2. Chat AI & Rainy Vision (`Alt + Shift + S`)
+### 3. Chat AI Multi-Provider & Rainy Vision (`Alt + Shift + S`)
 
-- **Streaming Gemini AI dengan fallback otomatis:** memakai SDK resmi `google-genai` (dimuat lazy saat chat pertama agar RAM idle tetap rendah). Model utama default adalah `gemini-3.5-flash-lite` dengan cadangan `gemini-3.1-flash-lite` dan mekanisme cooldown otomatis saat model sibuk atau terkena limit sementara.
-- **21 tool lokal terintegrasi:** Rainy dapat memanggil tool lokal secara langsung ketika relevan, antara lain membaca tanggal/jam lokal, mengecek hardware, memeriksa jaringan, menjalankan speedtest (jika diminta), mengambil cuaca dan jadwal sholat, membaca/menambah/menyelesaikan/menghapus tugas To-Do, membaca berita dan saham tech, mengecek serta mengontrol pemutar musik Windows, mencari lirik lagu, mencari riwayat clipboard, membaca/menyimpan catatan kilat, membuka aplikasi Windows, menghitung atau mengonversi satuan/kurs, serta menyusun ringkasan harian.
+- **3 pilihan Provider AI:**
+  - **Google Gemini:** memakai SDK resmi `google-genai` (dimuat lazy saat chat pertama agar RAM idle tetap rendah). Mendukung pilihan model utama dan cadangan (`gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, `gemini-3.8-flash`, `gemini-4-hydrogen`, `gemini-3.7-flash`, `gemini-3.6-flash`, `gemini-3.5-flash`) dengan fallback cascade dan cooldown otomatis.
+  - **Ollama Lokal:** terhubung ke server Ollama lokal (default `http://127.0.0.1:11434`) lengkap dengan tombol **Tes & Deteksi Model** (`/api/tags`), berjalan offline tanpa API key.
+  - **OpenAI-Compatible:** mendukung endpoint `/v1` kustom dan preset cepat untuk **OpenAI**, **OpenRouter**, **Groq**, **DeepSeek**, dan **LM Studio** (API key disimpan terenkripsi Windows DPAPI dan opsional untuk server lokal).
+- **Persona, bahasa, dan kontrol per-tool:** pilih 5 gaya persona (**Asisten Ringkas**, **Senior Engineer**, **Teman Santai**, **Ultra Singkat**, atau **Prompt Kustom** hingga 800 karakter), atur bahasa jawaban (`Indonesia`, `English`, `Otomatis`), dan aktif/nonaktifkan masing-masing dari 21 tool lokal secara granular.
+- **21 tool lokal terintegrasi:** Rainy dapat memanggil tool lokal saat relevan, meliputi waktu lokal, kondisi hardware, status jaringan, speedtest, cuaca, jadwal sholat, baca/tambah/selesai/hapus To-Do, berita & RSS, watchlist saham/crypto, status & kontrol pemutar musik, lirik lagu, pencarian clipboard, baca/simpan catatan kilat, buka aplikasi Windows, kalkulator/konverter, serta ringkasan harian.
 - **Rainy Vision (Tanya Layar):** tekan `Alt + Shift + S` atau pilih mode tangkap di kolom Chat untuk memilih area layar, menangkap jendela aktif, layar penuh, atau menempel gambar langsung dari clipboard (`Ctrl + V`). Overlay pilih area berjalan di subproses Tkinter singkat agar idle RAM tetap 0 MB. Gambar dikecilkan ke maks 1280 px JPEG, hanya disimpan di RAM selama 5 menit (TTL), dan tidak pernah disimpan ke disk.
 - **Dasbor pemakaian token lokal:** mencatat jumlah request, input/output token, tren 7 hari, serta sebaran per model di database SQLite lokal.
 
-### 3. Music, Lirik Tersinkron & Suara Fokus
+### 4. Music, Lirik Tersinkron & Suara Fokus
 
 - **Kontrol media Windows SMTC:** membaca lagu yang sedang diputar di Spotify, YouTube Music (Chrome/Edge), VLC, maupun pemutar media Windows lainnya lengkap dengan cover art, seekbar, kontrol play/pause/next/previous, serta pemilih sesi bila ada lebih dari satu aplikasi media aktif.
 - **Lirik karaoke tersinkron & Lirik Melayang:** mengambil lirik tersinkron otomatis dari LRCLIB maupun tag/file `.lrc` lokal, lengkap dengan pencarian manual dan pemilihan kandidat lirik. Saat panel ditutup, mode **Melayang** menampilkan **Floating Mini-Lyrics Pill** satu baris di dekat maskot (*click-through* dan tidak mencuri fokus jendela aktif).
 - **Pencarian lagu & musik lokal:** cari lagu atau profil artis (dengan preview 30 detik dari iTunes) atau tambahkan folder/file musik lokal (`.mp3`, `.flac`, `.m4a`, `.wav`, `.ogg`) dengan metadata dibaca melalui `mutagen`.
-- **Suara Fokus (Ambient Soundscape Mixer):** mesin audio prosedural berbasis Web Audio API yang 100% offline dan memakan 0 MB file audio. Menyediakan 5 saluran independen (**Hujan Ringan**, **Hujan Deras & Guntur**, **Brown Noise / Angin**, **Perapian Hangat**, **Kafe Tenang**), 4 preset instan (**Hujan Malam**, **Deep Focus**, **Kedai Kopi**, **Santai**), **Sleep Timer** (`Off`, `15m`, `30m`, `60m`) dengan fade-out lembut, serta sinkronisasi otomatis dengan timer Pomodoro.
+- **Suara Fokus (Ambient Soundscape Mixer):** mesin audio prosedural berbasis Web Audio API yang 100% offline dan memakan 0 MB file audio. Menyediakan 5 saluran independen (**Hujan Ringan**, **Hujan Deras & Guntur**, **Brown Noise / Angin**, **Perapian Hangat**, **Kafe Tenang**), 4 preset bawaan (**Hujan Malam**, **Deep Focus**, **Kedai Kopi**, **Santai**), fitur simpan **preset mix kustom**, **Sleep Timer** (`Off`, `15m`, `30m`, `60m`) dengan fade-out lembut, serta sinkronisasi otomatis dengan timer Pomodoro.
 
-### 4. Tasks, Smart Clipboard & Catatan Kilat
+### 5. Tasks, Smart Clipboard & Catatan Kilat
 
-- **Timer Pomodoro persisten:** tetap berjalan saat berpindah tab atau menutup panel, tampil ringkas di header panel saat aktif, dapat dibisukan alarmnya, dan dapat dihubungkan langsung ke Suara Fokus.
+- **Timer Pomodoro persisten & durasi kustom:** tetap berjalan saat berpindah tab atau menutup panel, tampil ringkas di header panel saat aktif, dapat dibisukan alarmnya, terhubung ke Suara Fokus, serta durasi Fokus (5-120m), Istirahat (1-30m), dan Istirahat Panjang (5-60m) bisa diatur di Pengaturan.
 - **Daftar tugas (To-Do List) SQLite:** dukungan 3 tingkat prioritas (`high`, `medium`, `low`), target jam selesai (`HH:MM`), pengeditan langsung, dan tombol hapus tugas selesai.
 - **Smart Clipboard History:** memantau perubahan clipboard lewat Win32 `GetClipboardSequenceNumber()` agar beban CPU mendekati nol. Mendukung pencarian, filter tipe (`teks`, `URL`, `kode`, `warna` lengkap dengan pratinjau kotak warna hex/RGB), pin item penting, batas retensi 60 item non-pin, dan tombol kirim teks langsung ke Chat. Secara default melewati salinan dari 12 jenis aplikasi password manager (KeePass, Bitwarden, 1Password, LastPass, Dashlane, Enpass, RoboForm, NordPass, ProtonPass, dll.) serta 8 pola kredensial/API key.
 - **Catatan Kilat (Quick Scratchpad):** editor catatan auto-save lokal dengan pin catatan dan fitur konversi 1 klik untuk mengubah baris daftar di catatan menjadi item tugas di To-Do List.
 
-### 5. News (Saham Tech & Berita Tech Indonesia)
+### 6. News (Watchlist Saham/IDX/Crypto & Berita RSS)
 
-- **Watchlist 8 saham teknologi global:** memantau `NVDA`, `AAPL`, `MSFT`, `GOOGL`, `META`, `AMZN`, `TSLA`, dan `AMD` melalui Yahoo Finance lengkap dengan harga, persentase harian, indikator status pasar, dan grafik intraday sparkline (cache 5 menit).
-- **Berita teknologi berbahasa Indonesia:** menggabungkan feed RSS dari **CNBC Tech**, **CNN Teknologi**, **DetikINET**, dan **Antara Tekno** (cache 30 menit) dengan fallback data tersimpan saat koneksi offline.
+- **Watchlist Saham, IDX & Crypto:** bawaan memantau 8 saham tech global (`NVDA`, `AAPL`, `MSFT`, `GOOGL`, `META`, `AMZN`, `TSLA`, `AMD`) via Yahoo Finance dengan harga, persentase harian, status pasar, dan grafik intraday sparkline (cache 5 menit). Tersedia paket preset **Tech Global**, **IDX Bluechip (`.JK`)**, dan **Crypto (`-USD`)**, plus tambah/hapus ticker kustom (maks 16 ticker).
+- **Berita teknologi & Custom RSS:** bawaan menggabungkan RSS teknologi Indonesia (**CNBC Tech**, **CNN Teknologi**, **DetikINET**, **Antara Tekno**, cache 30 menit) dengan fallback cache offline. Bisa menyalakan/mematikan feed bawaan dan menambah hingga 12 URL RSS publik (`http://` atau `https://`) sendiri.
 
-### 6. Command Palette (`Ctrl + K`), Micro-Care & Gestur Desktop
+### 7. Command Palette (`Ctrl + K`), Custom Workflows (`/macro`) & Micro-Care
 
 - **Kalkulator dan konverter instan:** evaluasi aritmetika aman berbasis `ast` (tanpa `eval()`), hitung persentase (`450000 + 11%`, `20% of 150000`), konversi 15 mata uang (USD, IDR, EUR, GBP, JPY, SGD, MYR, AUD, KRW, CNY, THB, HKD, CAD, CHF, SAR dengan cache kurs 24 jam + estimasi offline), satuan (B/KB/MB/GB/TB, Mbps/MB/s, panjang, berat, suhu °C/°F/K), dan 17 zona waktu (WIB, WITA, WIT, UTC, JST, KST, SGT, EST, PST, dll.).
 - **Quick Launcher Windows:** mengindeks pintasan `.lnk` Start Menu, aplikasi bawaan Windows (Notepad, Calculator, Task Manager, Terminal, dll.), serta folder pengguna (Downloads, Documents, Desktop, Pictures, Music, Rainy Data & Log).
-- **Micro-Care & Auto-Diam Fullscreen:** gelembung pengingat singkat yang tidak mencuri fokus untuk waktu sholat (10 menit sebelumnya dan saat masuk waktu), baterai <= 15% tanpa charger, RAM >= 92% selama lebih dari 60 detik berturut-turut, dan pengingat istirahat mata 20-20-20 (opsional 45 atau 60 menit, default mati). Rainy memeriksa Win32 `SHQueryUserNotificationState` agar otomatis diam saat kamu bermain game layar penuh, menonton video fullscreen, atau presentasi.
+- **Custom Workflows (`/macro`):** buat perintah slash kustom sendiri (maks 24 macro, hingga 6 langkah berurutan per macro) lewat **Pengaturan -> AI & Macro**, lengkap dengan template siap pakai (`/coding`, `/pagi`). Tipe aksi yang didukung: `pomodoro`, `soundscape`, `open_tab`, `launch_app`, `open_url`, `ask_ai`, dan `music`.
+- **Micro-Care & Auto-Diam Fullscreen:** gelembung pengingat singkat yang tidak mencuri fokus untuk waktu sholat (10 menit sebelumnya dan saat masuk waktu), baterai rendah tanpa charger, RAM tinggi berturut-turut lebih dari 60 detik, dan pengingat istirahat mata 20-20-20 (opsional 45 atau 60 menit, default mati). Rainy memeriksa Win32 `SHQueryUserNotificationState` agar otomatis diam saat kamu bermain game layar penuh, menonton video fullscreen, atau presentasi.
 
 ---
 
-## Mengisi Gemini API Key (Opsional)
+## Kustomisasi dan Pengaturan
 
-Tanpa API Key, tab **Home**, **Music**, **Suara Fokus**, **Tasks** (Pomodoro, To-Do, Clipboard, Catatan), **News**, dan **Command Palette** tetap berfungsi penuh. Kamu hanya perlu mengisi Gemini API Key jika ingin memakai tab **Chat** dan **Rainy Vision**.
+Halaman **Pengaturan** (`Ctrl + ,`) dikelompokkan ke dalam 4 tab:
+
+1. **Umum:** pratinjau 7 state maskot, tampil/sembunyikan maskot, Always on Top, Pin Panel, auto-start Windows, dock tepi layar, reset posisi, pemilih/perekam **Shortcut Global** (preset atau rekam kombinasi kustom `Ctrl`/`Alt`/`Win` + 1 tombol), Lirik Melayang & Micro-Care, kota cuaca/sholat, pembuat shortcut Desktop/Start Menu, dan tombol buka folder log.
+2. **Tampilan:** mode tema (**Terang**, **Gelap**, atau **Sistem** mengikuti Windows), **6 warna aksen** (Biru Langit, Indigo, Zamrud, Koral, Amber, Violet), **3 ukuran panel** (`Ringkas 400×560`, `Standar 440×620`, `Lebar 500×680`), tampil/sembunyi tab (`Chat`, `Music`, `Tasks`, `News`), serta toggle widget di tab Home.
+3. **Konten:** preset & ticker kustom untuk Watchlist (Saham/IDX/Crypto), toggle & tambah URL Custom RSS, durasi timer Pomodoro kustom, dan ambang batas peringatan hardware (CPU, GPU, RAM, baterai).
+4. **AI & Macro:** pilihan provider AI (`Gemini`, `Ollama Lokal`, `OpenAI-Compat`), pengaturan API key & model, dasbor pemakaian token, preset persona & bahasa AI, izin per-tool AI (21 tool), dan pembuat Custom Workflows (`/macro`).
+
+---
+
+## Setup AI Provider (Opsional)
+
+Tanpa konfigurasi AI apa pun, tab **Home**, **Music**, **Suara Fokus**, **Tasks** (Pomodoro, To-Do, Clipboard, Catatan), **News**, dan **Command Palette** tetap berfungsi penuh. Pengaturan AI hanya diperlukan untuk tab **Chat** dan **Rainy Vision**.
+
+### Opsi A: Google Gemini
 
 1. Buat atau salin API Key dari [Google AI Studio](https://aistudio.google.com/apikey).
-2. Buka panel Rainy -> klik ikon **Pengaturan** -> bagian **AI & Gemini** (atau tempel langsung pada kartu onboarding di tab **Chat**).
+2. Buka panel Rainy -> klik ikon **Pengaturan** -> tab **AI & Macro** -> pilih provider **Gemini** (atau tempel langsung pada kartu onboarding di tab **Chat**).
 3. Tempel API Key (`AIza...`) lalu klik **Simpan**. Rainy memverifikasi key secara langsung tanpa memakai kuota token chat.
 
+### Opsi B: Ollama Lokal atau OpenAI-Compatible
+
+1. Buka **Pengaturan -> AI & Macro**, lalu pilih **Ollama Lokal** atau **OpenAI-Compat**.
+2. Untuk **Ollama**, pastikan layanan Ollama berjalan (default `http://127.0.0.1:11434`), klik **Tes & Deteksi Model**, pilih model, lalu klik **Simpan**.
+3. Untuk **OpenAI-Compat**, pilih salah satu preset cepat (**OpenAI**, **OpenRouter**, **Groq**, **DeepSeek**, **LM Studio**) atau masukkan Base URL `/v1` + Model ID, isi API Key bila diperlukan endpoint, lalu klik **Tes Koneksi** dan **Simpan**.
+
 > [!NOTE]
-> API Key disimpan terenkripsi menggunakan **Windows DPAPI** (`CryptProtectData`, terikat ke akun Windows aktif) di `%APPDATA%\Rainy\secrets.dat`. Kunci tidak pernah ditulis ke folder instalasi aplikasi, tidak pernah dikembalikan pada respons HTTP API frontend, dan otomatis disensor (`[REDACTED_API_KEY]`) di seluruh konsol maupun `rainy.log`.
+> Semua API Key (Gemini maupun OpenAI-compatible) disimpan terenkripsi menggunakan **Windows DPAPI** (`CryptProtectData`, terikat ke akun Windows aktif) di `%APPDATA%\Rainy\secrets.dat`. Kunci tidak pernah ditulis ke folder instalasi aplikasi, tidak pernah dikembalikan ke API respons frontend, dan otomatis disensor (`[REDACTED_API_KEY]`) di konsol maupun `rainy.log`.
 
 ---
 
@@ -247,9 +205,9 @@ Tanpa API Key, tab **Home**, **Music**, **Suara Fokus**, **Tasks** (Pomodoro, To
 
 | Shortcut | Cakupan | Fungsi |
 | :--- | :--- | :--- |
-| `Alt + Space` | Global Windows | Buka / tutup panel Rainy dan fokus ke Chat *(bisa diganti ke `Ctrl + Shift + Space` atau `Alt + Q` di Pengaturan)* |
+| `Alt + Space` | Global Windows | Buka / tutup panel Rainy dan fokus ke Chat *(bisa diganti ke `Ctrl + Shift + Space`, `Alt + Q`, atau rekam kombinasi kustom di Pengaturan)* |
 | `Alt + Shift + S` | Global Windows | Buka **Rainy Vision** untuk memilih area layar lalu kirim ke Chat |
-| `Ctrl + K` | Di dalam panel | Buka **Command Palette** (kalkulator, konverter, launcher aplikasi, `/command`) |
+| `Ctrl + K` | Di dalam panel | Buka **Command Palette** (kalkulator, konverter, launcher aplikasi, `/command`, `/macro`) |
 | `Alt + 1` s/d `Alt + 5` | Di dalam panel | Pindah cepat antar tab (`1` Home, `2` Chat, `3` Music, `4` Tasks, `5` News) |
 | `Ctrl + ,` | Di dalam panel | Buka / tutup halaman Pengaturan |
 | `?` | Di dalam panel | Buka panduan shortcut interaktif |
@@ -266,12 +224,14 @@ Tanpa API Key, tab **Home**, **Music**, **Suara Fokus**, **Tasks** (Pomodoro, To
 
 ### Perintah Cepat di Command Palette (`Ctrl + K`)
 
+Selain kalkulator, konverter, pencarian aplikasi, clipboard, dan workflow `/macro` buatan pengguna, tersedia 13 perintah cepat bawaan:
+
 | Perintah | Aksi |
 | :--- | :--- |
 | `/snip` | Tangkap area layar ke Rainy Vision (`Alt + Shift + S`) |
 | `/window` | Tangkap jendela aktif terakhir untuk dianalisis di Chat |
 | `/paste-img` | Kirim gambar dari clipboard ke Rainy Vision |
-| `/pomodoro` | Buka tab Tasks dan mulai timer fokus 25 menit |
+| `/pomodoro` | Buka tab Tasks dan mulai timer fokus |
 | `/hujan` | Nyalakan atau hentikan Suara Fokus hujan offline |
 | `/briefing` | Buka dan perluas kartu Ringkasan Hari Ini di Home |
 | `/clipboard` | Buka sub-tab Smart Clipboard History |
@@ -289,8 +249,8 @@ Tanpa API Key, tab **Home**, **Music**, **Suara Fokus**, **Tasks** (Pomodoro, To
 ### Jaminan Keamanan Lokal
 
 - **Strictly Loopback:** server backend FastAPI hanya mengikat alamat `127.0.0.1:8765` dan tidak membuka port ke jaringan LAN maupun internet.
-- **Enkripsi Kredensial Native Windows:** Gemini API Key dienkripsi lewat Windows DPAPI di `%APPDATA%\Rainy\secrets.dat`, terpisah dari kode program dan paket rilis.
-- **Penyensoran Log Otomatis:** filter `SecretRedactingFilter` di [`backend/secrets.py`](backend/secrets.py) menyensor pola API key Gemini dan rahasia lain sebelum ditulis ke `rainy.log`.
+- **Enkripsi Kredensial Native Windows:** API Key Gemini dan OpenAI-compatible dienkripsi lewat Windows DPAPI di `%APPDATA%\Rainy\secrets.dat`, terpisah dari kode program dan paket rilis.
+- **Penyensoran Log Otomatis:** filter `SecretRedactingFilter` di [`backend/secrets.py`](backend/secrets.py) menyensor pola API key dan rahasia lain sebelum ditulis ke `rainy.log`.
 - **Rainy Vision Hanya di RAM:** hasil *snip* layar tidak pernah ditulis ke disk dan otomatis dibersihkan dari memori setelah 5 menit atau setelah dikirim.
 - **Smart Clipboard Anti-Rahasia:** otomatis melewati 12 jenis aplikasi password manager dan 8 pola token/API key/private key.
 - **Kalkulator Aman Tanpa `eval()`:** evaluasi matematika hanya mengizinkan node operator/fungsi tertentu melalui Python `ast`.
@@ -298,20 +258,21 @@ Tanpa API Key, tab **Home**, **Music**, **Suara Fokus**, **Tasks** (Pomodoro, To
 
 ### Daftar Endpoint Eksternal yang Dihubungi Rainy
 
-Rainy tidak memiliki server analitik, pelacakan telemetri penggunaan, maupun akun cloud milik pengembang. Koneksi keluar hanya mengarah ke layanan publik berikut sesuai fitur yang aktif:
+Rainy tidak memiliki server analitik, pelacakan telemetri penggunaan, maupun akun cloud milik pengembang. Koneksi keluar hanya mengarah ke layanan berikut sesuai fitur yang aktif:
 
 | Layanan / Host | Kegunaan | Kapan Dipanggil | API Key |
 | :--- | :--- | :--- | :--- |
 | `api.open-meteo.com`, `geocoding-api.open-meteo.com` | Cuaca lokal dan koordinat kota | Saat panel/maskot memuat cuaca (cache 15 menit / 7 hari) | Tidak perlu |
 | `ipwho.is`, `ipapi.co` | Deteksi nama kota berdasarkan IP (tidak menyimpan atau mencatat IP) | Hanya saat klik tombol **Deteksi** kota | Tidak perlu |
 | `api.aladhan.com` | Jadwal sholat 5 waktu Kemenag RI (`method=20`) | Sekali per hari per kota (cache SQLite) | Tidak perlu |
-| `query1.finance.yahoo.com` | Harga dan sparkline 8 saham teknologi global | Saat membuka tab News atau meminta tool saham (cache 5 menit) | Tidak perlu |
-| RSS CNBC Indonesia, CNN Indonesia, DetikINET, Antara | Berita teknologi berbahasa Indonesia | Saat membuka tab News / Briefing (cache 30 menit) | Tidak perlu |
+| `query1.finance.yahoo.com` | Harga dan sparkline watchlist saham, IDX, dan crypto | Saat membuka tab News atau meminta tool saham (cache 5 menit) | Tidak perlu |
+| RSS bawaan + Custom RSS publik | Berita teknologi Indonesia dan feed RSS tambahan pengguna | Saat membuka tab News / Briefing (cache 30 menit) | Tidak perlu |
 | `lrclib.net` | Lirik lagu tersinkron dan teks biasa | Saat tab Music atau Lirik Melayang aktif | Tidak perlu |
 | `itunes.apple.com` | Pencarian lagu, profil artis, dan preview audio 30 detik | Hanya saat mencari lagu atau membuka info artis | Tidak perlu |
 | `open.er-api.com` | Kurs mata uang untuk konverter Command Palette | Latar belakang saat memakai konversi mata uang (cache 24 jam) | Tidak perlu |
 | `speed.cloudflare.com` | Pengukuran ping, jitter, download 10 MB, dan upload 2 MB | Hanya saat pengguna menekan **Tes Speed** atau `/speedtest` | Tidak perlu |
-| Google Gemini API (`google-genai` SDK) | Chat AI, pemanggilan tool, dan analisis gambar Rainy Vision | Hanya saat mengirim pesan di Chat dengan API Key sendiri | Opsional (milik pengguna) |
+| Google Gemini API (`google-genai` SDK) | Chat AI, pemanggilan tool, dan Rainy Vision | Hanya saat mengirim pesan dengan provider Gemini aktif | Opsional (milik pengguna) |
+| Ollama / Endpoint OpenAI-Compatible | Chat AI lokal atau pihak ketiga sesuai konfigurasi pengguna | Hanya saat pengguna memilih provider `ollama` atau `openai_compat` | Opsional (tergantung server) |
 
 ### Lokasi Data Pengguna di Komputer
 
@@ -325,7 +286,7 @@ Rainy tidak memiliki server analitik, pelacakan telemetri penggunaan, maupun aku
 Rainy menggunakan arsitektur 3 jendela native Windows (`pywebview` + WinForms/DWM + Win32 ctypes) yang berbicara ke satu server lokal FastAPI + Uvicorn di thread daemon:
 
 - **`MascotWindow` (130×130 px):** frameless, transparan per-piksel DWM, draggable lintas monitor (DPI-aware), *edge-dockable*, always-on-top, disembunyikan dari Taskbar/Alt+Tab via `WS_EX_TOOLWINDOW`.
-- **`PanelWindow` (440×620 px):** frameless dengan efek kaca Win11 native (fallback colorkey pada Windows 10), penempatan cerdas di dekat maskot agar tidak terpotong tepi layar.
+- **`PanelWindow` (400×560 / 440×620 / 500×680 px):** frameless dengan efek kaca Win11 native (fallback colorkey pada Windows 10), penempatan cerdas di dekat maskot agar tidak terpotong tepi layar.
 - **`OverlayWindow` (336×56 px):** kapsul melayang *click-through* (`WS_EX_TRANSPARENT | WS_EX_NOACTIVATE`) untuk Floating Mini-Lyrics dan pengingat Micro-Care.
 
 ```text
@@ -337,14 +298,14 @@ Rainy-GitHub/
 ├── .env.example                  # Template konfigurasi opsional untuk development
 ├── assets/
 │   ├── rainy.ico                 # Ikon aplikasi multi-resolusi (16px sampai 256px)
-│   └── preview/                  # Tangkapan layar pratinjau antarmuka untuk README
+│   └── rainy-logo.png            # Logo Rainy untuk README
 ├── backend/
 │   ├── server.py                 # API FastAPI lokal (127.0.0.1:8765) + SSE chat streaming + static frontend
-│   ├── agent.py                  # Mesin Gemini AI (fallback model, cooldown, token tracking)
-│   ├── config.py                 # Konfigurasi path, hotkey preset, model, dan akses secret aman
+│   ├── agent.py                  # Mesin AI (Gemini, Ollama, OpenAI-compat, fallback model, cooldown, token tracking)
+│   ├── config.py                 # Konfigurasi path, hotkey preset/custom, tema, AI provider, dan akses secret aman
 │   ├── database.py               # Skema & helper SQLite WAL (todos, chat, notes, clipboard, cache, usage)
 │   ├── secrets.py                # Enkripsi Windows DPAPI (secrets.dat) & filter sensor log
-│   ├── state_engine.py           # Mesin prioritas 7 state visual maskot
+│   ├── state_engine.py           # Mesin prioritas 7 state visual maskot + ambang kustom
 │   ├── startup.py                # Auto-start HKCU Run & pembuat shortcut Desktop/Start Menu
 │   ├── http_client.py            # Klien HTTP eksternal dengan timeout, retry selektif, dan redaksi error
 │   ├── tray_icon.py              # Generator ikon awan System Tray (Pillow)
@@ -354,8 +315,8 @@ Rainy-GitHub/
 │   ├── package.json              # Vue 3.5, Vue Router 4.5, Vite 6, Tailwind CSS v4, lucide-vue-next
 │   └── src/
 │       ├── views/                # MascotWindowView, PanelWindowView, OverlayPillView
-│       ├── components/           # AmbientCard, DailyBriefingCard, HardwareGrid, ChatView, MusicView, SoundscapePanel, TasksView, ClipboardPanel, ScratchpadPanel, NewsView, CommandPalette, SettingsView, RainyMascot
-│       └── composables/          # useRainyApi, useMusicPlayer, useSoundscape, useFocusTimer
+│       ├── components/           # AmbientCard, DailyBriefingCard, HardwareGrid, ChatView, MusicView, SoundscapePanel, TasksView, ClipboardPanel, ScratchpadPanel, NewsView, CommandPalette, SettingsView, SettingsCustomizationPanels, ShortcutGuideModal, RainyMascot
+│       └── composables/          # useRainyApi, useTheme, useMusicPlayer, useSoundscape, useFocusTimer
 ├── scripts/
 │   ├── build_exe.ps1             # Build frontend, ikon, PyInstaller --onedir --windowed, dan audit rahasia
 │   └── install_shortcuts.ps1     # Pembuat shortcut Desktop/Start Menu & auto-start Windows
@@ -428,13 +389,13 @@ Jika frontend belum berubah dan hanya ingin mengemas ulang Python, jalankan `.\s
 
 Ya. Peringatan muncul karena `v0.1-beta` belum ditandatangani dengan sertifikat *code-signing* komersial dan dikemas memakai PyInstaller. Kamu dapat mencocokkan hash SHA-256 yang tercantum di atas, meninjau seluruh kode sumber di repositori ini, atau mem-build `Rainy.exe` sendiri dari source code.
 
-### Apakah Rainy tetap bisa dipakai tanpa Gemini API Key atau saat offline?
+### Apakah Rainy tetap bisa dipakai tanpa API Key atau saat offline?
 
-Bisa. Tanpa API Key, seluruh fitur di tab Home, Music, Suara Fokus, Tasks (Pomodoro, To-Do, Clipboard, Catatan), News, dan Command Palette tetap berjalan. Saat komputer offline, Suara Fokus, Pomodoro, daftar tugas, catatan, clipboard, pemutar musik lokal, kalkulator, dan konverter satuan/zona waktu tetap berjalan normal, sedangkan cuaca/sholat/berita/saham menampilkan data cache terakhir bila tersedia.
+Bisa. Tanpa API Key, seluruh fitur di tab Home, Music, Suara Fokus, Tasks (Pomodoro, To-Do, Clipboard, Catatan), News, dan Command Palette tetap berjalan. Jika ingin memakai AI secara offline sepenuhnya, kamu bisa menghubungkan **Ollama Lokal** di **Pengaturan -> AI & Macro**. Saat komputer benar-benar offline, Suara Fokus, Pomodoro, daftar tugas, catatan, clipboard, pemutar musik lokal, kalkulator, dan konverter satuan/zona waktu tetap berjalan normal, sedangkan cuaca/sholat/berita/saham menampilkan data cache terakhir bila tersedia.
 
 ### Bagaimana jika `Alt + Space` bentrok dengan PowerToys Run atau aplikasi lain?
 
-Buka **Pengaturan -> Jendela & Maskot -> Shortcut Global**, lalu ubah preset ke `Ctrl + Shift + Space` atau `Alt + Q`. Perubahan berlaku langsung tanpa perlu restart.
+Buka **Pengaturan -> Umum -> Jendela & Maskot -> Shortcut Global**, lalu pilih preset `Ctrl + Shift + Space` atau `Alt + Q`, atau klik **Rekam Custom** untuk memakai kombinasi tombol sendiri (misalnya `Ctrl + Alt + R`). Perubahan berlaku langsung tanpa perlu restart.
 
 ### Kenapa suhu CPU atau metrik GPU AMD/Intel tampil `N/A`?
 
@@ -449,12 +410,28 @@ Pada Windows, pembacaan suhu CPU melalui WMI (`MSAcpi_ThermalZoneTemperature`) s
 
 ---
 
-## Melaporkan Bug
+## Melaporkan Bug dan Request Update Fitur
 
-Jika kamu menemukan bug selama memakai `v0.1-beta`:
+Semua laporan kendala maupun usulan fitur baru dikelola langsung melalui halaman **GitHub Issues**:
+**[https://github.com/razannaufal/rainy/issues](https://github.com/razannaufal/rainy/issues)**
 
-1. Buka **Pengaturan -> Lokasi & Umum -> Buka Folder Log** (atau buka `%APPDATA%\Rainy\`).
-2. Lampirkan file `rainy.log` (API Key dan rahasia sudah disensor otomatis sebelum dicatat).
-3. Sertakan versi Windows, jenis perangkat/GPU (NVIDIA/AMD/Intel), langkah singkat untuk mengulang kendala, serta tangkapan layar bila memungkinkan.
+### 1. Cara Melaporkan Bug
 
-Informasi tambahan untuk penguji beta tersedia di [`README_BETA.md`](README_BETA.md).
+1. Buka **[Buat Issue Baru di GitHub](https://github.com/razannaufal/rainy/issues/new)** dan beri judul yang spesifik, misalnya `[Bug] Lirik melayang tidak muncul saat memutar Spotify`.
+2. Buka **Pengaturan -> Umum -> Lokasi & Umum -> Buka Folder Log** (atau buka `%APPDATA%\Rainy\`), lalu ambil file `rainy.log` *(API Key dan rahasia sudah disensor otomatis sebelum dicatat)*.
+3. Tuliskan informasi berikut di dalam deskripsi issue:
+   - **Versi Windows & spesifikasi singkat** (Windows 10/11, laptop/desktop, GPU NVIDIA/AMD/Intel).
+   - **Langkah untuk mengulang bug** secara berurutan.
+   - **Perilaku yang diharapkan vs yang terjadi**.
+   - **Lampirkan `rainy.log`** (atau cuplikan error relevan) dan **screenshot** jika ada.
+
+### 2. Cara Request / Usul Update Fitur
+
+1. Cek terlebih dahulu daftar issue yang sudah ada di **[GitHub Issues](https://github.com/razannaufal/rainy/issues)** agar tidak duplikat.
+2. Buka **[Buat Issue Baru di GitHub](https://github.com/razannaufal/rainy/issues/new)** dengan awalan judul `[Feature] ...`, misalnya `[Feature] Tambah integrasi kalender lokal di Home`.
+3. Sertakan penjelasan singkat berisi:
+   - **Fitur atau pembaruan yang diusulkan**.
+   - **Alasan / skenario pemakaian** (masalah apa yang ingin dibantu oleh fitur tersebut).
+   - **Contoh perilaku atau tampilan** yang diharapkan (opsional).
+
+Panduan ringkas penguji beta juga tersedia di [`README_BETA.md`](README_BETA.md).
