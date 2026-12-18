@@ -1,0 +1,36 @@
+# Environment & Secrets (NEVER commit real secrets)
+.env
+.env.*
+!.env.example
+secrets.dat
+*.key
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+*.spec
+
+# Local SQLite database & runtime data
+data/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.log
+data/*.log.*
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
