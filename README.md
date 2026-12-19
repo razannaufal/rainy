@@ -58,12 +58,14 @@ Kamu tidak perlu percaya begitu saja pada binary siap pakai. Kamu bisa memeriksa
 
 | File | Ukuran | SHA-256 |
 | :--- | :--- | :--- |
+| [`release/Rainy-Setup-v0.1-beta.exe`](release/Rainy-Setup-v0.1-beta.exe) | 29,01 MB | `C2F58C7A0F824E15CC470C3BCF035D83E414B3155FA741818A722A24B4E79D6A` |
 | [`release/Rainy-v0.1-beta-win64.zip`](release/Rainy-v0.1-beta-win64.zip) | 35,49 MB | `4C2D9DE1460119D5CC30064721FD4734D58E17A53930809C708ADFC5D96E801C` |
 | [`release/Rainy/Rainy.exe`](release/Rainy/Rainy.exe) | 12,32 MB | `7ED03D1B1D42C50BFE7BAE04763ED509378A73CEC39851DB3F04D0E2790C4436` |
 
 Jalankan perintah berikut di PowerShell untuk mengecek hash lokal file yang kamu unduh:
 
 ```powershell
+Get-FileHash .\Rainy-Setup-v0.1-beta.exe -Algorithm SHA256
 Get-FileHash .\Rainy-v0.1-beta-win64.zip -Algorithm SHA256
 Get-FileHash .\Rainy\Rainy.exe -Algorithm SHA256
 ```
@@ -160,18 +162,21 @@ Maskot awan Rainy mengubah warna dan efek visualnya secara otomatis berdasarkan 
 - Microsoft Edge WebView2 Runtime (sudah terpasang bawaan di Windows 11; pada Windows 10 lama dapat diunduh dari situs resmi Microsoft jika diminta).
 - Tidak memerlukan Python, Node.js, atau paket tambahan lain saat memakai rilis `.exe`.
 
-### Instalasi Cepat (Windows `.exe`)
+### Opsi 1: Windows Installer (`Rainy-Setup-v0.1-beta.exe` — Paling Mudah)
 
-1. Unduh file paket rilis [`release/Rainy-v0.1-beta-win64.zip`](release/Rainy-v0.1-beta-win64.zip) (35,49 MB) atau ambil dari halaman **GitHub Releases**.
+1. Unduh **`Rainy-Setup-v0.1-beta.exe`** (29,01 MB) dari halaman [**GitHub Releases**](https://github.com/razannaufal/rainy/releases) atau langsung dari [`release/Rainy-Setup-v0.1-beta.exe`](release/Rainy-Setup-v0.1-beta.exe).
+2. Klik dua kali **`Rainy-Setup-v0.1-beta.exe`**. Jika Windows Defender SmartScreen muncul, klik **More info** -> **Run anyway** (lihat panduan di [Peringatan Unduhan dan Deteksi Antivirus](#peringatan-unduhan-dan-deteksi-antivirus)).
+3. Ikuti wizard instalasi (*Next -> Install*). Rainy dipasang ke `%LOCALAPPDATA%\Programs\Rainy` **tanpa memerlukan hak Administrator/UAC**, otomatis membuat pintasan Start Menu/Desktop, dan menyediakan opsi *Jalankan otomatis saat Windows login*.
+4. Selesai — maskot awan Rainy akan langsung muncul di pojok kanan bawah layar bersama ikon di System Tray.
+
+### Opsi 2: Paket Portable (`.zip`, Tanpa Install)
+
+1. Unduh [`release/Rainy-v0.1-beta-win64.zip`](release/Rainy-v0.1-beta-win64.zip) (35,49 MB) dari halaman **GitHub Releases** atau folder `release/`.
    - Jika kamu meng-clone repositori ini secara penuh, folder siap pakai juga tersedia langsung di `release/Rainy/`.
-2. Ekstrak seluruh isi arsip ke folder yang memiliki izin tulis normal, misalnya `C:\Apps\Rainy` atau di dalam `Documents`.
-3. Pastikan folder `_internal` tetap berada di dalam folder yang sama dengan `Rainy.exe` (jangan memindahkan `Rainy.exe` sendirian keluar dari folder tersebut).
-4. Klik dua kali **`Rainy.exe`**. Jika Windows Defender SmartScreen muncul, ikuti panduan pada bagian [Peringatan Unduhan dan Deteksi Antivirus](#peringatan-unduhan-dan-deteksi-antivirus).
-5. Maskot awan Rainy akan muncul di pojok kanan bawah layar bersama ikon di System Tray.
-6. *(Opsional)* Buka ikon **Pengaturan** di pojok kanan atas panel untuk:
-   - Membuat pintasan **Desktop** atau **Start Menu**.
-   - Mengaktifkan **Mulai saat Windows Login** (menggunakan registry `HKCU\...\Run`, tanpa memerlukan hak Administrator/UAC).
-   - Mengatur kota cuaca dan jadwal sholat secara manual atau lewat tombol **Deteksi**.
+2. Ekstrak seluruh isi arsip ke folder dengan izin tulis normal, misalnya `C:\Apps\Rainy` atau di dalam `Documents`.
+3. Pastikan folder `_internal` tetap berada satu folder dengan `Rainy.exe` (jangan memindahkan `Rainy.exe` sendirian keluar dari folder tersebut).
+4. Klik dua kali **`Rainy.exe`** untuk menjalankan Rainy.
+5. *(Opsional)* Buka ikon **Pengaturan** di pojok kanan atas panel untuk membuat pintasan Desktop/Start Menu, mengaktifkan **Mulai saat Windows Login**, atau mengatur kota cuaca dan jadwal sholat.
 
 Panduan ringkas khusus penguji beta juga tersedia di [`README_BETA.md`](README_BETA.md).
 
@@ -465,6 +470,12 @@ Skrip ini menjalankan 5 tahap berurutan:
 
 Jika frontend belum berubah dan hanya ingin mengemas ulang Python, jalankan `.\scripts\build_exe.ps1 -SkipFrontendBuild`.
 
+Untuk membuat file installer tunggal **`Rainy-Setup-v0.1-beta.exe`** (membutuhkan [Inno Setup 6](https://jrsoftware.org/isinfo.php)):
+
+```powershell
+.\scripts\build_installer.ps1
+```
+
 ---
 
 ## Pertanyaan yang Sering Diajukan
@@ -487,10 +498,12 @@ Pada Windows, pembacaan suhu CPU melalui WMI (`MSAcpi_ThermalZoneTemperature`) s
 
 ### Bagaimana cara menghapus (uninstall) Rainy secara bersih?
 
-1. Jika fitur auto-start pernah diaktifkan, matikan dulu opsi **Mulai saat Windows Login** di Pengaturan (atau jalankan `.\scripts\install_shortcuts.ps1 -DisableAutoStart`).
-2. Keluar dari Rainy melalui ikon System Tray -> **Keluar**.
-3. Hapus folder ekstraksi `Rainy` (misalnya `C:\Apps\Rainy`) dan pintasan Desktop/Start Menu jika ada.
-4. *(Opsional)* Hapus folder data lokal `%APPDATA%\Rainy\` bila ingin menghapus seluruh riwayat database, log, dan `secrets.dat`.
+- **Jika dipasang lewat Installer (`Rainy-Setup-v0.1-beta.exe`):** buka **Windows Settings -> Apps -> Installed apps -> Rainy -> Uninstall**. Uninstaller akan menutup Rainy dan membersihkan folder aplikasi, pintasan, serta entri auto-start otomatis.
+- **Jika memakai paket Portable (`.zip`):**
+  1. Matikan **Mulai saat Windows Login** di Pengaturan (atau jalankan `.\scripts\install_shortcuts.ps1 -DisableAutoStart`).
+  2. Keluar dari Rainy melalui ikon System Tray -> **Keluar**.
+  3. Hapus folder ekstraksi `Rainy` beserta pintasan Desktop/Start Menu jika ada.
+- *(Opsional)* Hapus folder data lokal `%APPDATA%\Rainy\` bila ingin menghapus seluruh riwayat database, log, dan `secrets.dat`.
 
 ---
 

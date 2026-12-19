@@ -34,3 +34,7 @@ frontend/.vite/
 Thumbs.db
 .vscode/
 .idea/
+
+#release
+release/
+release 
