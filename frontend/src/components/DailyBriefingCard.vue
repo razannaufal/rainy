@@ -1,60 +1,59 @@
 <template>
   <section class="r-surface overflow-hidden">
-    <!-- Compact Toggle Header -->
-    <div class="flex items-center justify-between gap-2 px-3.5 py-2">
-      <button
-        type="button"
-        @click="toggleExpand"
-        :aria-expanded="expanded"
-        class="flex flex-1 items-center gap-2 min-w-0 text-left"
-      >
+    <!-- Calm 1-Line Toggle Header -->
+    <button
+      type="button"
+      @click="toggleExpand"
+      :aria-expanded="expanded"
+      class="flex w-full items-center justify-between gap-2.5 px-4 py-2.5 text-left transition-colors hover:bg-[var(--r-surface-subtle)]"
+    >
+      <div class="flex items-center gap-2 min-w-0">
         <Sunrise class="h-3.5 w-3.5 shrink-0 text-[var(--r-accent)]" :stroke-width="1.9" aria-hidden="true" />
-        <div class="min-w-0">
-          <span class="text-[12px] font-semibold text-[var(--r-ink)]">Ringkasan Hari Ini</span>
-          <span v-if="briefing" class="ml-1.5 text-[11px] text-[var(--r-muted)] truncate">
-            · {{ briefing.weather?.needs_umbrella ? 'Siapkan payung' : `${briefing.todos?.active_count || 0} tugas aktif` }}
-          </span>
-        </div>
-        <ChevronDown
-          class="ml-auto h-3.5 w-3.5 shrink-0 text-[var(--r-subtle)] transition-transform duration-150"
-          :class="{ 'rotate-180 text-[var(--r-ink)]': expanded }"
-          :stroke-width="1.9"
-          aria-hidden="true"
-        />
-      </button>
-
-      <button
-        v-if="hasGeminiApiKey"
-        type="button"
-        @click="summarizeWithAi"
-        :disabled="loading"
-        class="r-btn r-btn-active h-6 shrink-0 px-2 text-[10.5px]"
-        title="Minta Rainy AI merangkum kondisi hari ini dalam 3 kalimat"
-      >
-        <Sparkles class="h-3 w-3" :stroke-width="1.9" aria-hidden="true" />
-        <span>Ringkas AI</span>
-      </button>
-    </div>
+        <span class="text-[12.5px] font-medium text-[var(--r-ink)]">Ringkasan Hari Ini</span>
+        <span v-if="briefing" class="text-[11px] text-[var(--r-muted)] truncate">
+          · {{ briefing.weather?.needs_umbrella ? 'Siapkan payung' : `${briefing.todos?.active_count || 0} tugas` }}
+        </span>
+      </div>
+      <ChevronDown
+        class="h-3.5 w-3.5 shrink-0 text-[var(--r-subtle)] transition-transform duration-150"
+        :class="{ 'rotate-180 text-[var(--r-ink)]': expanded }"
+        :stroke-width="1.9"
+        aria-hidden="true"
+      />
+    </button>
 
     <!-- Expanded Zero-Token Local Briefing Body -->
-    <div v-if="expanded" class="border-t border-[var(--r-line)] bg-[var(--r-surface-subtle)] px-3.5 py-2.5 space-y-2.5">
+    <div v-if="expanded" class="border-t border-[var(--r-line)] bg-[var(--r-surface-subtle)] px-4 py-3 space-y-2.5">
       <div v-if="loading && !briefing" class="text-[11.5px] text-[var(--r-muted)]">
         Menyusun ringkasan lokal...
       </div>
 
       <template v-else-if="briefing">
         <div class="flex items-center justify-between gap-2">
-          <div class="text-[12.5px] font-bold text-[var(--r-ink)]">
+          <div class="text-[12.5px] font-bold text-[var(--r-ink)] truncate">
             {{ briefing.greeting }} · <span class="font-medium text-[var(--r-muted)]">{{ briefing.date_label }}</span>
           </div>
-          <span class="rounded-[4px] bg-white border border-[var(--r-line)] px-1.5 py-[1px] text-[10px] font-medium text-[var(--r-muted)] shrink-0">
-            0 Token
-          </span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              v-if="hasGeminiApiKey"
+              type="button"
+              @click="summarizeWithAi"
+              :disabled="loading"
+              class="r-btn r-btn-active h-6 px-2 text-[10.5px]"
+              title="Minta Rainy AI merangkum kondisi hari ini dalam 3 kalimat"
+            >
+              <Sparkles class="h-3 w-3" :stroke-width="1.9" aria-hidden="true" />
+              <span>Ringkas AI</span>
+            </button>
+            <span class="rounded-[5px] bg-[var(--r-surface)] border border-[var(--r-line)] px-1.5 py-[2px] text-[10px] font-medium text-[var(--r-muted)]">
+              0 Token
+            </span>
+          </div>
         </div>
 
         <!-- Weather & Umbrella + Next Prayer -->
-        <div class="grid grid-cols-2 gap-1.5">
-          <div class="rounded-[8px] border border-[var(--r-line-sky)] bg-white px-2.5 py-2">
+        <div class="grid grid-cols-2 gap-2">
+          <div class="rounded-[9px] border border-[var(--r-line-sky)] bg-[var(--r-surface)] px-3 py-2">
             <div class="flex items-center gap-1 text-[10.5px] font-semibold text-[var(--r-accent-ink)]">
               <Umbrella class="h-3 w-3 shrink-0" :stroke-width="1.9" aria-hidden="true" />
               <span>Cuaca {{ briefing.weather.city }}</span>
@@ -64,7 +63,7 @@
             </p>
           </div>
 
-          <div class="rounded-[8px] border border-[var(--r-line)] bg-white px-2.5 py-2">
+          <div class="rounded-[9px] border border-[var(--r-line)] bg-[var(--r-surface)] px-3 py-2">
             <div class="text-[10.5px] font-semibold text-[var(--r-muted)]">Sholat Terdekat</div>
             <div v-if="briefing.prayer?.available" class="mt-1 text-[11.5px] font-semibold text-[var(--r-ink)]">
               {{ briefing.prayer.name }} <span class="metric-num text-[var(--r-accent)]">{{ briefing.prayer.time }}</span>
@@ -77,7 +76,7 @@
         </div>
 
         <!-- Top Priority Tasks -->
-        <div class="rounded-[8px] border border-[var(--r-line)] bg-white px-2.5 py-2">
+        <div class="rounded-[9px] border border-[var(--r-line)] bg-[var(--r-surface)] px-3 py-2">
           <div class="flex items-center justify-between text-[10.5px] font-semibold text-[var(--r-muted)]">
             <span>Tugas Prioritas ({{ briefing.todos.active_count }} aktif)</span>
             <button
@@ -106,7 +105,7 @@
         </div>
 
         <!-- Top 3 Tech News Headlines -->
-        <div v-if="briefing.news?.length" class="rounded-[8px] border border-[var(--r-line)] bg-white px-2.5 py-2">
+        <div v-if="briefing.news?.length" class="rounded-[9px] border border-[var(--r-line)] bg-[var(--r-surface)] px-3 py-2">
           <div class="text-[10.5px] font-semibold text-[var(--r-muted)]">Sorotan Tech Indonesia</div>
           <ul class="mt-1.5 space-y-1">
             <li v-for="(art, idx) in briefing.news" :key="idx">

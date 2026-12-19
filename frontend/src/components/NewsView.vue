@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-3">
+  <div class="space-y-3.5">
     <!-- Top Section Switcher + Refresh -->
     <div class="flex items-center justify-between gap-2">
       <div class="r-segment text-[11.5px]">
@@ -15,21 +15,21 @@
         </button>
       </div>
 
-      <div class="flex items-center gap-1.5">
+      <div class="flex items-center gap-1">
         <button
           type="button"
           @click="$emit('open-content-settings')"
-          class="r-btn r-btn-secondary h-7 px-2 text-[11.5px]"
+          class="r-btn r-btn-quiet h-7 px-2 text-[11.5px]"
           title="Atur Watchlist (US/IDX/Crypto) dan sumber RSS kustom"
         >
-          <SlidersHorizontal class="h-3 w-3 text-[var(--r-muted)]" :stroke-width="1.9" aria-hidden="true" />
+          <SlidersHorizontal class="h-3.5 w-3.5" :stroke-width="1.9" aria-hidden="true" />
           <span>Atur</span>
         </button>
         <button
           type="button"
           @click="refreshAll"
           :disabled="loadingStocks || loadingNews || refreshCooldown"
-          class="r-btn r-btn-secondary h-7 px-2.5 text-[12px]"
+          class="r-btn r-btn-secondary h-7 px-2.5 text-[11.5px]"
           :title="refreshCooldown ? 'Tunggu beberapa detik sebelum memuat ulang' : 'Perbarui data watchlist dan berita'"
         >
           <RefreshCw
@@ -49,8 +49,8 @@
       v-if="activeSection === 'all' || activeSection === 'stocks'"
       class="r-surface overflow-hidden"
     >
-      <div class="flex items-center justify-between gap-2 border-b border-[var(--r-line-sky)] bg-[var(--r-surface-sky)] px-3.5 py-2.5">
-        <div class="flex items-center gap-1.5 min-w-0">
+      <div class="flex items-center justify-between gap-2 border-b border-[var(--r-line-sky)] bg-[var(--r-surface-sky)] px-4 py-3">
+        <div class="flex items-center gap-2 min-w-0">
           <h2 class="text-[13.5px] font-bold tracking-[-0.015em] text-[var(--r-ink)] shrink-0">
             {{ stockMeta.is_custom ? 'Watchlist' : 'Saham Tech' }}
           </h2>
@@ -60,9 +60,6 @@
             :class="marketStatusBadgeClass"
           >
             {{ stockMeta.market_status_label }}
-          </span>
-          <span class="truncate text-[11px] text-[var(--r-muted)]">
-            {{ stockSummaryLabel }}
           </span>
         </div>
 
@@ -128,7 +125,7 @@
           :key="item.symbol"
           type="button"
           @click="openLink(item.url)"
-          class="r-matrix-cell r-matrix-cell--interactive flex flex-col justify-between p-3 text-left cursor-pointer"
+          class="r-matrix-cell r-matrix-cell--interactive flex flex-col justify-between p-3.5 text-left cursor-pointer"
           :title="`Buka ${item.name} (${item.symbol}) di Yahoo Finance`"
         >
           <div class="flex items-start justify-between gap-1.5">
@@ -193,7 +190,7 @@
       v-if="activeSection === 'all' || activeSection === 'news'"
       class="r-surface overflow-hidden"
     >
-      <div class="flex items-center justify-between gap-2 border-b border-[var(--r-line)] px-3.5 py-2.5">
+      <div class="flex items-center justify-between gap-2 border-b border-[var(--r-line)] px-4 py-3">
         <h3 class="text-[13px] font-semibold tracking-[-0.015em] text-[var(--r-ink)]">
           {{ newsMeta.has_custom_feeds ? 'Berita & RSS' : 'Berita Tech Indonesia' }}
         </h3>
@@ -241,7 +238,7 @@
           :key="`tech-id-${idx}-${article.url}`"
           type="button"
           @click="openLink(article.url)"
-          class="group block w-full px-3.5 py-3 text-left transition-colors duration-150 hover:bg-[var(--r-surface-subtle)] cursor-pointer"
+          class="group block w-full px-4 py-3.5 text-left transition-colors duration-150 hover:bg-[var(--r-surface-subtle)] cursor-pointer"
         >
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 text-[11px] min-w-0">
@@ -260,7 +257,7 @@
             />
           </div>
 
-          <h4 class="mt-1 line-clamp-2 text-[13px] font-medium leading-[1.38] tracking-[-0.01em] text-[var(--r-ink)] transition-colors duration-150 group-hover:text-[var(--r-accent)]">
+          <h4 class="mt-1.5 line-clamp-2 text-[13px] font-medium leading-[1.4] tracking-[-0.01em] text-[var(--r-ink)] transition-colors duration-150 group-hover:text-[var(--r-accent)]">
             {{ article.title }}
           </h4>
 
@@ -322,7 +319,7 @@ const visibleStocks = computed(() =>
 const marketStatusBadgeClass = computed(() => {
   if (stockMeta.value.stale) return 'bg-[var(--r-warn-bg)] text-[var(--r-warn)]'
   if (stockMeta.value.market_status === 'open') return 'bg-[var(--r-ok-bg)] text-[var(--r-ok)]'
-  return 'bg-white/80 text-[var(--r-muted)]'
+  return 'bg-[var(--r-surface)] text-[var(--r-muted)]'
 })
 
 const stockSummaryLabel = computed(() => {

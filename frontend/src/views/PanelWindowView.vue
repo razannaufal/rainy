@@ -1,9 +1,9 @@
 <template>
   <div class="h-screen w-screen bg-transparent overflow-hidden">
     <div class="r-shell flex h-full w-full flex-col overflow-hidden">
-      <!-- Crisp Native Utility Header (46px) -->
+      <!-- Crisp Native Utility Header (50px) -->
       <header
-        class="flex h-[46px] shrink-0 items-center justify-between gap-2 bg-[var(--r-ground-bar)] px-3.5"
+        class="flex h-[50px] shrink-0 items-center justify-between gap-2 bg-[var(--r-ground-bar)] px-4"
         :class="showSettings ? 'border-b border-[var(--r-line)]' : ''"
       >
         <div class="flex items-center gap-2 min-w-0">
@@ -120,7 +120,7 @@
       <!-- Editorial Underline Tab Bar -->
       <nav
         v-if="!showSettings"
-        class="flex h-[39px] shrink-0 items-stretch border-b border-[var(--r-line)] bg-[var(--r-ground-bar)] px-2"
+        class="flex h-[42px] shrink-0 items-stretch border-b border-[var(--r-line)] bg-[var(--r-ground-bar)] px-3"
         aria-label="Navigasi Rainy"
         role="tablist"
       >
@@ -172,7 +172,7 @@
       <!-- Settings Back Bar -->
       <div
         v-else
-        class="flex h-[39px] shrink-0 items-center justify-between border-b border-[var(--r-line)] bg-[var(--r-ground-bar)] px-3.5"
+        class="flex h-[42px] shrink-0 items-center justify-between border-b border-[var(--r-line)] bg-[var(--r-ground-bar)] px-4"
       >
         <button
           type="button"
@@ -207,7 +207,7 @@
         :class="
           !showSettings && (activeTab === 'chat' || activeTab === 'music')
             ? 'flex flex-col overflow-hidden'
-            : 'rainy-scroll overflow-y-auto px-3.5 py-3'
+            : 'rainy-scroll overflow-y-auto px-4 py-4'
         "
       >
         <!-- Settings Screen -->
@@ -243,7 +243,7 @@
         />
 
         <!-- Tab 1: Home (Live Dashboard) -->
-        <div v-else-if="activeTab === 'home'" class="r-view-enter space-y-3">
+        <div v-else-if="activeTab === 'home'" class="r-view-enter space-y-3.5">
           <AmbientCard
             v-if="homeWidgets.ambient"
             :mascot="telemetry.mascot"
@@ -312,7 +312,7 @@
           @thinking-changed="onAgentThinkingChanged"
           @vision-busy-changed="visionBusy = $event"
           @vision-consumed="incomingVision = null"
-          @open-usage="openSettingsAt('ai')"
+          @open-usage="openSettingsAt('usage')"
           @open-ai-settings="openSettingsAt('ai')"
         />
 
@@ -344,11 +344,11 @@
         />
       </main>
 
-      <!-- Minimal Status Footer (30px) -->
+      <!-- Minimal Status Footer (32px) -->
       <footer
-        class="flex h-[30px] shrink-0 items-center justify-between border-t border-[var(--r-line)] bg-[var(--r-ground-bar)] px-3.5 text-[11px] text-[var(--r-muted)]"
+        class="flex h-[32px] shrink-0 items-center justify-between border-t border-[var(--r-line)] bg-[var(--r-ground-bar)] px-4 text-[11px] text-[var(--r-muted)]"
       >
-        <div class="flex items-center gap-1 truncate">
+        <div class="flex items-center gap-1.5 truncate">
           <button
             type="button"
             @click="openSettingsAt('location')"
@@ -365,13 +365,12 @@
         <button
           type="button"
           @click="showShortcuts = true"
-          class="flex items-center gap-1 shrink-0 rounded-[6px] px-1 py-0.5 transition-colors hover:bg-[var(--r-surface-active)]"
+          class="flex items-center gap-1.5 shrink-0 rounded-[6px] px-1.5 py-0.5 text-[11px] text-[var(--r-subtle)] transition-colors hover:bg-[var(--r-surface-active)] hover:text-[var(--r-ink)]"
           aria-label="Buka panduan seluruh shortcut Rainy"
           title="Klik untuk melihat seluruh panduan shortcut (?)"
         >
-          <kbd class="r-kbd">Ctrl+K</kbd>
-          <kbd class="r-kbd">{{ activeHotkeyCompact }}</kbd>
-          <kbd class="r-kbd !text-[var(--r-accent-ink)] !border-[var(--r-accent-border)] !bg-[var(--r-surface-sky)]">?</kbd>
+          <span class="metric-num">{{ activeHotkeyCompact }}</span>
+          <kbd class="r-kbd">?</kbd>
         </button>
       </footer>
 

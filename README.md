@@ -13,7 +13,11 @@ Aplikasi ini dibangun dengan Python (FastAPI, pywebview/WebView2, SQLite WAL) da
 > [!NOTE]
 > **Catatan pengembang:** Rainy adalah proyek independen tahap `v0.1-beta` yang masih terus dikembangkan. Jika menemukan bug atau ingin mengusulkan fitur baru, silakan buat laporan langsung lewat [GitHub Issues](https://github.com/razannaufal/rainy/issues).
 
-[Peringatan Unduhan & SmartScreen](#peringatan-unduhan-dan-deteksi-antivirus) · [Cara Pasang](#cara-unduh-dan-menjalankan) · [Fitur Lengkap](#fitur-lengkap) · [Kustomisasi & Pengaturan](#kustomisasi-dan-pengaturan) · [Setup AI Provider](#setup-ai-provider-opsional) · [Shortcut & Perintah](#shortcut-keyboard-dan-perintah-cepat) · [Privasi & Jaringan](#privasi-keamanan-dan-transparansi-jaringan) · [Build dari Source](#menjalankan-dan-build-dari-source-code) · [Lapor Bug & Request Fitur](#melaporkan-bug-dan-request-update-fitur)
+[Preview](#preview-antarmuka) · [Peringatan Unduhan & SmartScreen](#peringatan-unduhan-dan-deteksi-antivirus) · [Cara Pasang](#cara-unduh-dan-menjalankan) · [Fitur Lengkap](#fitur-lengkap) · [Kustomisasi & Pengaturan](#kustomisasi-dan-pengaturan) · [Setup AI Provider](#setup-ai-provider-opsional) · [Shortcut & Perintah](#shortcut-keyboard-dan-perintah-cepat) · [Privasi & Jaringan](#privasi-keamanan-dan-transparansi-jaringan) · [Build dari Source](#menjalankan-dan-build-dari-source-code) · [Lapor Bug & Request Fitur](#melaporkan-bug-dan-request-update-fitur)
+
+![Pratinjau utama Rainy yang menampilkan dashboard Home, Chat AI dengan tool lokal, Music dengan lirik tersinkron, Floating Mini-Lyrics Pill, dan maskot awan interaktif](assets/preview/hero-showcase.png)
+
+*Catatan pratinjau: seluruh gambar pada dokumen ini diambil langsung dari build antarmuka Vue 3 asli Rainy menggunakan data contoh (demo) agar tidak menampilkan data perangkat maupun riwayat pribadi.*
 
 ---
 
@@ -66,6 +70,85 @@ Get-FileHash .\Rainy\Rainy.exe -Algorithm SHA256
 
 2. **Periksa kode sumber secara terbuka:** seluruh kode backend (`main.py`, `backend/`), frontend (`frontend/src/`), dan skrip pengemasan ([`scripts/build_exe.ps1`](scripts/build_exe.ps1)) tersedia di repositori ini.
 3. **Build sendiri dari source code:** jika kamu lebih nyaman tidak memakai file `.exe` prebuilt, ikuti bagian [Menjalankan dan Build dari Source Code](#menjalankan-dan-build-dari-source-code) untuk menjalankan langsung lewat Python atau membuat `Rainy.exe` sendiri.
+
+---
+
+## Preview Antarmuka
+
+### 7 State Maskot Awan Real-Time
+
+Maskot awan Rainy mengubah warna dan efek visualnya secara otomatis berdasarkan kondisi sistem, cuaca lokal, waktu sholat, dan aktivitas AI.
+
+![Tujuh state visual maskot Rainy: Normal, Hujan, Panas atau Padat, Baterai Rendah, Mengisi Daya, Waktu Sholat, dan Memproses AI](assets/preview/mascot-states.png)
+
+### Tampilan Setiap Tab dan Fitur
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <img src="assets/preview/tab-home.png" alt="Tab Home Rainy menampilkan cuaca Jakarta, jadwal sholat Kemenag RI, Ringkasan Hari Ini, dan telemetri hardware 2x3" width="380" />
+      <br />
+      <strong>Home: Cuaca, Sholat &amp; Telemetri 2×3</strong>
+      <br />
+      <sub>Cuaca Open-Meteo, jadwal sholat Kemenag RI, Ringkasan Hari Ini (0 token), CPU/RAM/GPU/Baterai/SSD/Jaringan, serta Cloudflare Speedtest.</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <img src="assets/preview/tab-chat.png" alt="Tab Chat Rainy menampilkan percakapan AI dengan badge pemanggilan tool lokal" width="380" />
+      <br />
+      <strong>Chat AI Multi-Provider &amp; Rainy Vision</strong>
+      <br />
+      <sub>Mendukung Gemini, Ollama lokal, dan OpenAI-compatible dengan 21 tool lokal, fallback model otomatis, pelacakan token, dan tangkap layar (<code>Alt + Shift + S</code>).</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <img src="assets/preview/tab-music.png" alt="Tab Music Rainy menampilkan pemutar Windows SMTC Spotify dan lirik tersinkron karaoke" width="380" />
+      <br />
+      <strong>Music SMTC &amp; Lirik Tersinkron</strong>
+      <br />
+      <sub>Kontrol media Windows (Spotify, YouTube Music, Edge, VLC), pustaka audio lokal, lirik karaoke LRCLIB, dan tombol Lirik Melayang.</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <img src="assets/preview/tab-soundscape.png" alt="Panel Suara Fokus Rainy dengan 4 preset, sleep timer, dan mixer 5 lapisan audio offline" width="380" />
+      <br />
+      <strong>Suara Fokus Offline (0 MB Audio)</strong>
+      <br />
+      <sub>Mixer 5 lapisan prosedural Web Audio API (Hujan Ringan, Hujan Deras &amp; Guntur, Brown Noise, Perapian, Kafe), preset bawaan/kustom, dan Sleep Timer.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <img src="assets/preview/tab-tasks.png" alt="Tab Tasks Rainy menampilkan timer Pomodoro 25 menit dan daftar tugas SQLite lokal dengan prioritas" width="380" />
+      <br />
+      <strong>Tasks: Pomodoro, Clipboard &amp; Catatan</strong>
+      <br />
+      <sub>Timer fokus Pomodoro persisten, daftar tugas SQLite dengan prioritas, Smart Clipboard anti-password, dan Catatan Kilat yang bisa diubah jadi To-Do.</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <img src="assets/preview/tab-news.png" alt="Tab News Rainy menampilkan daftar saham teknologi global dengan sparkline dan berita tech Indonesia" width="380" />
+      <br />
+      <strong>News: Watchlist &amp; Berita RSS</strong>
+      <br />
+      <sub>Watchlist saham global, IDX (<code>.JK</code>), maupun Crypto (<code>-USD</code>) dengan grafik intraday sparkline serta feed berita tech Indonesia dan Custom RSS.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <img src="assets/preview/command-palette.png" alt="Command Palette Ctrl+K Rainy menampilkan konversi mata uang 150 USD ke IDR, custom macro, aksi cepat slash, dan daftar aplikasi Windows" width="380" />
+      <br />
+      <strong>Command Palette (<code>Ctrl + K</code>) &amp; <code>/macro</code></strong>
+      <br />
+      <sub>Kalkulator matematika aman, konverter kurs/satuan/zona waktu, 13 aksi cepat, workflow kustom <code>/macro</code>, clipboard, dan peluncur aplikasi Windows.</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <img src="assets/preview/tab-settings.png" alt="Pengaturan Tampilan Rainy dalam mode Gelap dengan pilihan warna aksen dan ukuran panel" width="380" />
+      <br />
+      <strong>Kustomisasi Tema, Aksen &amp; Layout</strong>
+      <br />
+      <sub>Mode Terang/Gelap/Sistem, 6 warna aksen, 3 ukuran panel, tampil/sembunyi tab dan widget Home, serta pengaturan AI Provider &amp; ambang hardware.</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -298,7 +381,8 @@ Rainy-GitHub/
 ├── .env.example                  # Template konfigurasi opsional untuk development
 ├── assets/
 │   ├── rainy.ico                 # Ikon aplikasi multi-resolusi (16px sampai 256px)
-│   └── rainy-logo.png            # Logo Rainy untuk README
+│   ├── rainy-logo.png            # Logo Rainy untuk README
+│   └── preview/                  # Tangkapan layar pratinjau antarmuka untuk README
 ├── backend/
 │   ├── server.py                 # API FastAPI lokal (127.0.0.1:8765) + SSE chat streaming + static frontend
 │   ├── agent.py                  # Mesin AI (Gemini, Ollama, OpenAI-compat, fallback model, cooldown, token tracking)

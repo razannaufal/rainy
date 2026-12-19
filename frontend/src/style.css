@@ -24,9 +24,9 @@
   --r-subtle: #525f72;
 
   /* Architectural hairlines */
-  --r-line: rgba(15, 23, 42, 0.09);
-  --r-line-sky: rgba(3, 105, 161, 0.16);
-  --r-line-strong: rgba(15, 23, 42, 0.18);
+  --r-line: rgba(15, 23, 42, 0.075);
+  --r-line-sky: rgba(3, 105, 161, 0.14);
+  --r-line-strong: rgba(15, 23, 42, 0.16);
 
   /* Primary Accent: Rainy Cerulean (5.93:1 on white, white on cerulean 5.93:1) */
   --r-accent: #0369a1;
@@ -48,8 +48,8 @@
   --r-bad: #b91c1c;
   --r-bad-bg: #fdecec;
 
-  /* Deliberate radius scale: panel 14px, controls 8px, chips 6px */
-  --r-radius-panel: 14px;
+  /* Deliberate radius scale: panel 16px, controls 8px, chips 6px */
+  --r-radius-panel: 16px;
   --r-radius-control: 8px;
   --r-radius-chip: 6px;
 
@@ -131,9 +131,9 @@
   --r-muted: #9fb0c7;
   --r-subtle: #8fa2bc;
 
-  --r-line: rgba(148, 163, 184, 0.14);
-  --r-line-sky: rgba(56, 189, 248, 0.24);
-  --r-line-strong: rgba(148, 163, 184, 0.26);
+  --r-line: rgba(148, 163, 184, 0.11);
+  --r-line-sky: rgba(56, 189, 248, 0.2);
+  --r-line-strong: rgba(148, 163, 184, 0.24);
 
   --r-accent: #0284c7;
   --r-accent-hover: #0369a1;
@@ -276,7 +276,7 @@ body,
   border-radius: var(--r-radius-panel);
   background: var(--r-surface);
   border: 1px solid var(--r-line);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
 }
 
 /* Focal atmospheric sky-wash surface (used selectively for primary hero anchor) */
@@ -284,7 +284,7 @@ body,
   border-radius: var(--r-radius-panel);
   background: var(--r-surface-sky);
   border: 1px solid var(--r-line-sky);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 1px 2px rgba(3, 105, 161, 0.05);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 1px 3px rgba(3, 105, 161, 0.04);
 }
 
 /* Focal warm blush-tinted surface (active Pomodoro focus state) */
@@ -292,14 +292,13 @@ body,
   border-radius: var(--r-radius-panel);
   background: var(--r-blush-tint);
   border: 1px solid var(--r-blush-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 1px 2px rgba(185, 74, 57, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 1px 3px rgba(185, 74, 57, 0.05);
 }
 
 .r-section-label {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
   color: var(--r-muted);
 }
 
@@ -313,7 +312,7 @@ body,
   border: 1px solid var(--r-line);
   background: var(--r-line);
   overflow: hidden;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
 }
 
 .r-matrix-cell {

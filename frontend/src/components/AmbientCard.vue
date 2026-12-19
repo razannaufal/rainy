@@ -4,8 +4,8 @@
     :class="isWarmAlertState ? 'r-surface-warm' : 'r-surface-sky'"
   >
     <!-- Row 1: Mascot Status + Processes Inspector Toggle -->
-    <div class="flex items-center justify-between gap-2.5 px-3.5 py-2.5">
-      <div class="flex items-center gap-2.5 min-w-0">
+    <div class="flex items-center justify-between gap-2.5 px-4 py-3">
+      <div class="flex items-center gap-3 min-w-0">
         <RainyMascot :state="mascotState" :size="38" :interactive="false" :mini="true" />
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
@@ -28,8 +28,8 @@
       <button
         type="button"
         @click="$emit('toggle-processes')"
-        class="r-btn shrink-0 h-7 px-2.5 text-[12px]"
-        :class="showProcesses ? 'r-btn-active' : 'r-btn-secondary'"
+        class="r-btn shrink-0 h-7 px-2.5 text-[11.5px]"
+        :class="showProcesses ? 'r-btn-active' : 'r-btn-quiet'"
         :aria-pressed="showProcesses"
         title="Lihat 3 proses pemakan CPU dan RAM tertinggi"
       >
@@ -40,11 +40,11 @@
 
     <!-- Row 2: Hairline Split: Weather | Next Prayer -->
     <div
-      class="grid grid-cols-2 divide-x border-t bg-white/65"
+      class="grid grid-cols-2 divide-x border-t bg-[var(--r-surface)]/80"
       :class="isWarmAlertState ? 'divide-[var(--r-blush-border)] border-[var(--r-blush-border)]' : 'divide-[var(--r-line-sky)] border-[var(--r-line-sky)]'"
     >
       <!-- Open-Meteo Weather -->
-      <div class="flex flex-col justify-between px-3.5 py-2.5 min-w-0">
+      <div class="flex flex-col justify-between px-4 py-3 min-w-0">
         <div class="flex items-center justify-between gap-1">
           <button
             type="button"
@@ -67,7 +67,7 @@
           </button>
         </div>
 
-        <div class="mt-1.5 flex items-baseline gap-1.5 min-w-0">
+        <div class="mt-2 flex items-baseline gap-1.5 min-w-0">
           <span class="metric-num text-[22px] font-semibold tracking-[-0.03em] text-[var(--r-ink)] leading-none">
             {{ weatherTempLabel }}
           </span>
@@ -77,7 +77,7 @@
         </div>
 
         <div
-          class="metric-num mt-1 truncate text-[11px]"
+          class="metric-num mt-1.5 truncate text-[11px]"
           :class="weather?.stale ? 'font-medium text-[var(--r-warn)]' : 'text-[var(--r-subtle)]'"
           :title="weatherRangeLabel"
         >
@@ -90,7 +90,7 @@
         type="button"
         @click="showPrayerSchedule = !showPrayerSchedule"
         :aria-expanded="showPrayerSchedule"
-        class="flex flex-col justify-between px-3.5 py-2.5 text-left min-w-0 transition-colors duration-150 hover:bg-white/75"
+        class="flex flex-col justify-between px-4 py-3 text-left min-w-0 transition-colors duration-150 hover:bg-[var(--r-surface)]"
         :class="nextPrayer?.is_near ? 'bg-[var(--r-blush-tint)]' : ''"
         title="Klik untuk membuka jadwal 5 waktu sholat hari ini"
       >
@@ -112,7 +112,7 @@
           />
         </div>
 
-        <div class="mt-1.5 flex items-baseline justify-between gap-1.5 w-full">
+        <div class="mt-2 flex items-baseline justify-between gap-1.5 w-full">
           <span class="text-[14.5px] font-bold tracking-[-0.015em] text-[var(--r-ink)] truncate leading-none">
             {{ prayerNameLabel }}
           </span>
@@ -125,7 +125,7 @@
         </div>
 
         <div
-          class="metric-num mt-1 truncate text-[11px] w-full"
+          class="metric-num mt-1.5 truncate text-[11px] w-full"
           :class="nextPrayer?.is_near ? 'font-semibold text-[var(--r-blush)]' : 'text-[var(--r-subtle)]'"
         >
           {{ prayerCountdownLabel }}
@@ -136,7 +136,7 @@
     <!-- Row 3: Collapsible Full 5-Waktu Schedule -->
     <div
       v-if="showPrayerSchedule"
-      class="border-t border-[var(--r-line-sky)] bg-white/90 px-3.5 py-2.5"
+      class="border-t border-[var(--r-line-sky)] bg-[var(--r-surface)] px-4 py-3"
     >
       <template v-if="prayerSchedule.length">
         <div class="mb-2 flex items-center justify-between text-[11px] text-[var(--r-muted)]">

@@ -1,9 +1,9 @@
 <template>
-  <section class="space-y-2.5">
+  <section class="space-y-3">
     <!-- Precision 2×3 Architectural Hairline Telemetry Matrix -->
     <div class="r-matrix grid grid-cols-2 gap-px">
       <!-- 1. CPU -->
-      <article class="r-matrix-cell px-3.5 py-2.5">
+      <article class="r-matrix-cell px-4 py-3">
         <div class="flex items-center justify-between gap-1">
           <span class="flex items-center gap-1.5 text-[11.5px] font-medium text-[var(--r-muted)]">
             <Cpu class="h-3.5 w-3.5 shrink-0" :stroke-width="1.75" />
@@ -40,7 +40,7 @@
       </article>
 
       <!-- 2. RAM -->
-      <article class="r-matrix-cell px-3.5 py-2.5">
+      <article class="r-matrix-cell px-4 py-3">
         <div class="flex items-center justify-between gap-1">
           <span class="flex items-center gap-1.5 text-[11.5px] font-medium text-[var(--r-muted)]">
             <MemoryStick class="h-3.5 w-3.5 shrink-0" :stroke-width="1.75" />
@@ -70,7 +70,7 @@
       </article>
 
       <!-- 3. GPU -->
-      <article class="r-matrix-cell px-3.5 py-2.5">
+      <article class="r-matrix-cell px-4 py-3">
         <div class="flex items-center justify-between gap-1">
           <span class="flex items-center gap-1.5 text-[11.5px] font-medium text-[var(--r-muted)]">
             <Monitor class="h-3.5 w-3.5 shrink-0" :stroke-width="1.75" />
@@ -120,7 +120,7 @@
       </article>
 
       <!-- 4. Battery -->
-      <article class="r-matrix-cell px-3.5 py-2.5">
+      <article class="r-matrix-cell px-4 py-3">
         <div class="flex items-center justify-between gap-1">
           <span class="flex items-center gap-1.5 text-[11.5px] font-medium text-[var(--r-muted)]">
             <BatteryCharging
@@ -165,7 +165,7 @@
       </article>
 
       <!-- 5. SSD / Storage -->
-      <article class="r-matrix-cell px-3.5 py-2.5">
+      <article class="r-matrix-cell px-4 py-3">
         <div class="flex items-center justify-between gap-1">
           <span class="flex items-center gap-1.5 text-[11.5px] font-medium text-[var(--r-muted)]">
             <HardDrive class="h-3.5 w-3.5 shrink-0" :stroke-width="1.75" />
@@ -199,7 +199,7 @@
       </article>
 
       <!-- 6. Live Network -->
-      <article class="r-matrix-cell px-3.5 py-2.5" :title="networkTooltip">
+      <article class="r-matrix-cell px-4 py-3" :title="networkTooltip">
         <div class="flex items-center justify-between gap-1.5">
           <span class="flex items-center gap-1.5 text-[11.5px] font-medium text-[var(--r-muted)] min-w-0">
             <component
@@ -264,7 +264,7 @@
     <!-- Multi-Drive Strip (dynamic horizontal scroll for 2+ partitions) -->
     <div
       v-if="disks.length > 1"
-      class="r-surface flex items-center justify-between gap-2 px-3 py-1.5"
+      class="r-surface flex items-center justify-between gap-2 px-4 py-2"
     >
       <span class="shrink-0 text-[11.5px] font-medium text-[var(--r-muted)]">Partisi</span>
       <div class="rainy-scroll min-w-0 overflow-x-auto">
@@ -288,7 +288,7 @@
       v-if="speedtestRunning || speedtestResult || speedtestError"
       class="r-surface overflow-hidden"
     >
-      <div class="flex items-center justify-between gap-2 border-b border-[var(--r-line)] px-3.5 py-2">
+      <div class="flex items-center justify-between gap-2 border-b border-[var(--r-line)] px-4 py-2.5">
         <div class="flex items-center gap-1.5 text-[12px] font-medium text-[var(--r-ink)]">
           <Gauge
             class="h-3.5 w-3.5 text-[var(--r-accent)]"
@@ -365,7 +365,7 @@
 
     <!-- Collapsible Top Processes Inspector -->
     <div v-if="showProcesses" class="r-surface overflow-hidden">
-      <div class="flex items-center justify-between border-b border-[var(--r-line)] px-3.5 py-2">
+      <div class="flex items-center justify-between border-b border-[var(--r-line)] px-4 py-2.5">
         <h3 class="text-[12px] font-medium text-[var(--r-ink)]">Proses Tertinggi</h3>
         <span class="text-[11px] text-[var(--r-subtle)]">Top 3</span>
       </div>
