@@ -2,7 +2,7 @@
   <img src="assets/rainy-logo.png" alt="Logo Rainy" width="128" />
 </p>
 
-<h1 align="center">Rainy (`v0.1-beta`)</h1>
+<h1 align="center">Rainy <code>v0.1-beta</code></h1>
 
 Rainy adalah asisten desktop ringan untuk Windows 10 dan Windows 11 dengan maskot awan interaktif, panel cepat (`Alt + Space`), pantauan hardware real-time, pemutar musik + lirik melayang, suara fokus offline, manajemen tugas, watchlist saham/IDX/crypto, berita RSS, serta asisten AI multi-provider (Gemini, Ollama lokal, dan OpenAI-compatible).
 
@@ -58,8 +58,8 @@ Kamu tidak perlu percaya begitu saja pada binary siap pakai. Kamu bisa memeriksa
 
 | File | Ukuran | SHA-256 |
 | :--- | :--- | :--- |
-| [`release/Rainy-v0.1-beta-win64.zip`](release/Rainy-v0.1-beta-win64.zip) | 35,49 MB | `7757CF67A29A43BC66D244D3A07C505DAEBE8C5FB0107EC2285AB5113E7C217B` |
-| [`release/Rainy/Rainy.exe`](release/Rainy/Rainy.exe) | 12,32 MB | `CE9887333F30A188651951E9B71A477B432D40D8077724AF351B47AA32BBFFE7` |
+| [`release/Rainy-v0.1-beta-win64.zip`](release/Rainy-v0.1-beta-win64.zip) | 35,49 MB | `4C2D9DE1460119D5CC30064721FD4734D58E17A53930809C708ADFC5D96E801C` |
+| [`release/Rainy/Rainy.exe`](release/Rainy/Rainy.exe) | 12,32 MB | `7ED03D1B1D42C50BFE7BAE04763ED509378A73CEC39851DB3F04D0E2790C4436` |
 
 Jalankan perintah berikut di PowerShell untuk mengecek hash lokal file yang kamu unduh:
 
